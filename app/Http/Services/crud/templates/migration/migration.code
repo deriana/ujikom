@@ -11,11 +11,8 @@ return new class extends Migration
     {
         Schema::create('{{modulName}}s', function (Blueprint $table) {
             $table->id();
-            $table->string('title')->nullable();
-            $table->string('slug')->nullable()->unique(); // opsional: buat akses SEO URL
-            $table->text('meta_title')->nullable();
-            $table->string('meta_description')->nullable();
-            $table->integer('status')->default(1);
+            $table->string('name')->nullable();
+]            $table->integer('status')->default(1);
             $table->foreignId('created_by_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
             $table->softDeletes();

@@ -11,8 +11,8 @@ class {{modelName}} extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        '{{modelName}}_task_id',
-        'user_id',
+        'name',
+        // 'user_id',
     ];
 
     protected $dates = [

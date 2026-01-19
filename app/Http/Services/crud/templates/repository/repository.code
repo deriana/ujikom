@@ -29,18 +29,19 @@ class {{modelFilename}}Repository extends BaseRepository
         DB::beginTransaction();
         try {
             $data = $request->only([
-                'title', 'content', 'meta_title', 'meta_description', 'status'
+                'name',
             ]);
             $data['created_by_id'] = Auth::id();
 
             $model = $this->model->create($data);
 
-            if ($request->hasFile('meta_image') && $request->file('meta_image')->isValid()) {
-                $model->addMediaFromRequest('meta_image')->toMediaCollection('meta_image');
+            // Add media
+            if ($request->hasFile('image_name') && $request->file('image_name')->isValid()) {
+                $model->addMediaFromRequest('image_name')->toMediaCollection('image_name');
             }
 
             DB::commit();
-            return redirect()->route('{{modulName}}.index')->with('success', __('Created successfully'));
+            return redirect()->route('{{modulName}}.index')->with('success', 'Created successfully');
         } catch (Exception $e) {
             DB::rollback();
             throw $e;
@@ -63,19 +64,20 @@ class {{modelFilename}}Repository extends BaseRepository
             $model = $this->model->findOrFail($id);
 
             $data = $request->only([
-                'title', 'content', 'meta_title', 'meta_description', 'status'
+                'name',
             ]);
             $data['created_by_id'] = Auth::id();
 
             $model->update($data);
 
+            // Add media
             if ($request->hasFile('meta_image') && $request->file('meta_image')->isValid()) {
                 $model->clearMediaCollection('meta_image');
                 $model->addMediaFromRequest('meta_image')->toMediaCollection('meta_image');
             }
 
             DB::commit();
-            return redirect()->route('{{modulName}}.index')->with('success', __('Updated successfully'));
+            return redirect()->route('{{modulName}}.index')->with('success', 'Updated successfully');
         } catch (Exception $e) {
             DB::rollback();
             throw $e;
@@ -90,7 +92,7 @@ class {{modelFilename}}Repository extends BaseRepository
             $model->delete();
 
             DB::commit();
-            return redirect()->back()->with('success', __('Deleted successfully'));
+            return redirect()->back()->with('success', 'Deleted successfully');
         } catch (Exception $e) {
             DB::rollback();
             return back()->with(['error' => $e->getMessage()]);
@@ -104,13 +106,13 @@ class {{modelFilename}}Repository extends BaseRepository
             $ids = $request->input('ids', []);
 
             if (empty($ids)) {
-                return back()->with('error', __('No items selected for deletion.'));
+                return back()->with('error', ('No items selected for deletion.'));
             }
 
             $this->model->whereIn('id', $ids)->delete();
 
             DB::commit();
-            return redirect()->back()->with('success', __('Selected items deleted successfully.'));
+            return redirect()->back()->with('success', 'Selected items deleted successfully.');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->with('error', $e->getMessage());
