@@ -19,12 +19,9 @@ class {{requestName}} extends FormRequest
     public function rules(): array
     {
         return [
-            'title'             => 'required|string|max:255',
-            'content'           => 'nullable|string',
-            'meta_title'        => 'nullable|string|max:255',
-            'meta_description'  => 'nullable|string|max:1000',
+            'name'             => 'required|string|max:255',
             'status'            => 'required|in:0,1',
-            'meta_image'        => 'nullable|image|mimes:jpg,jpeg,png|max:' . Helpers::getMaxUploadFileSize(),
+            'image'        => 'nullable|image|mimes:jpg,jpeg,png|max:' . Helpers::getMaxUploadFileSize(),
         ];
     }
 }

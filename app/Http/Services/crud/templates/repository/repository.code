@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use Exception;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Prettus\Repository\Eloquent\BaseRepository;
@@ -16,12 +17,12 @@ class {{modelFilename}}Repository extends BaseRepository
 
     public function index($dataTable)
     {
-        return $dataTable->render('{{modulName}}.index');
+        return $dataTable->render('admin.{{modulName}}.index');
     }
 
     public function create(array $attributes = [])
     {
-        return view('{{modulName}}.create', $attributes);
+        return view('admin.{{modulName}}.create', $attributes);
     }
 
     public function store($request)
@@ -48,11 +49,21 @@ class {{modelFilename}}Repository extends BaseRepository
         }
     }
 
+
+    // public function show($id)
+    // {
+    //     $model = $this->model->findOrFail($id);
+
+    //     return view('admin.{{modulName}}.show', [
+    //         '{{modulName}}' => $model,
+    //     ]);
+    // }
+
     public function edit($id)
     {
         $model = $this->model->findOrFail($id);
 
-        return view('{{modulName}}.edit', [
+        return view('admin.{{modulName}}.edit', [
             '{{modulName}}' => $model,
         ]);
     }
